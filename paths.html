@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParkMind AI — Paths — BFS vs A*</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🅿 ParkMind AI</h1>
+<span class="sub">Paths — BFS vs A* · greedy utility + BFS/A* (report) · localhost</span>
+<span class="live">● LIVE</span></header>
+<nav>
+  <a href="index.html" class="">🏠 Dashboard</a>
+  <a href="vehicles.html" class="">🚘 Vehicles</a>
+  <a href="paths.html" class="active">🧭 Paths (BFS/A*)</a>
+  <a href="admin.html" class="">🔐 Admin</a>
+  <a href="cameras.html" class="">📷 Cameras & Scanner</a>
+</nav>
+
+<main>
+  <div class="lotwrap">
+    <canvas id="lot" class="lot" width="880" height="560"></canvas>
+    <div class="legend">🔵 BFS path · 🟢 A* path · dashed = top 3 slots by
+      greedy utility · shaded cells = search exploration</div>
+    <h3 style="color:#38bdf8">LIVE ACTIVITY</h3><div id="log"></div>
+  </div>
+  <aside class="panel">
+    <h3>🧭 MULTIPLE PATHS — BFS vs A* (REPORT)</h3>
+    <p>Only the report's algorithms: greedy utility allocation picks the
+       slot, BFS (blue) and A* (green) draw their routes to it.</p>
+    <label>Target slot</label>
+    <div class="row"><select id="target"></select>
+    <button class="blue" onclick="showPaths()">Show BFS + A* paths</button></div>
+    <table><thead><tr><th>Algorithm</th><th>Path</th><th>Nodes</th>
+      <th>Optimal?</th></tr></thead><tbody id="paths"></tbody></table>
+    <p id="pathsSummary"></p>
+    <h3>🔍 WATCH THE SEARCH EXPLORE</h3>
+    <div class="row"><select id="exploreAlgo">
+      <option value="astar">A*</option><option value="bfs">BFS</option></select>
+    <button class="green" onclick="animateExploration()">▶ Animate search</button></div>
+    <h3>🏆 TOP 3 SLOTS BY GREEDY UTILITY</h3>
+    <label>Vehicle ID / plate</label><input id="vid" value="V101">
+    <div class="row"><div><label>Type</label>
+      <select id="vtype"><option>car</option><option>motorcycle</option>
+      <option>suv</option><option>emergency</option></select></div>
+    <div><label>Routing</label>
+      <select id="algo"><option value="astar">A*</option>
+      <option value="bfs">BFS</option></select></div></div>
+    <label><input type="checkbox" id="acc" style="width:auto"> Accessible-authorized</label>
+    <button class="orange" onclick="showTop3()">🏆 Show top 3 slot paths</button>
+    <div id="top3" class="mono"></div>
+  </aside>
+</main>
+<script src="parkmind.js"></script>
+<script>initPage("paths");</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParkMind AI — Vehicle Registry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🅿 ParkMind AI</h1>
+<span class="sub">Vehicle Registry · greedy utility + BFS/A* (report) · localhost</span>
+<span class="live">● LIVE</span></header>
+<nav>
+  <a href="index.html" class="">🏠 Dashboard</a>
+  <a href="vehicles.html" class="active">🚘 Vehicles</a>
+  <a href="paths.html" class="">🧭 Paths (BFS/A*)</a>
+  <a href="admin.html" class="">🔐 Admin</a>
+  <a href="cameras.html" class="">📷 Cameras & Scanner</a>
+</nav>
+<section class="kpis">
+  <div class="kpi"><b id="kFree" style="color:#22c55e">–</b><small>FREE SLOTS</small></div>
+  <div class="kpi"><b id="kOcc" style="color:#ef4444">–</b><small>CARS PARKED</small></div>
+  <div class="kpi"><b id="kAsg" style="color:#38bdf8">–</b><small>DRIVING IN</small></div>
+  <div class="kpi"><b id="kTotal">–</b><small>TOTAL SLOTS</small></div>
+  <div class="kpi"><b id="kUtil">–</b><small>UTILIZATION</small></div>
+  <div class="kpi"><b id="kOk">–</b><small>ALLOCATIONS OK</small></div>
+</section>
+<main class="single">
+  <section class="panel wide">
+    <h3>🚘 VEHICLE REGISTRY — WHICH VEHICLE IS PARKED ON WHICH SLOT</h3>
+    <p>Every slot with its vehicle number, type and status. This page
+       stays in sync with the Dashboard and Admin pages (shared state).
+       Click a row to select that slot.</p>
+    <label>🔎 Search plate / slot</label>
+    <input id="search" placeholder="e.g. V101 or B03">
+    <table><thead><tr><th>Slot</th><th>Vehicle No.</th><th>Slot Type</th>
+      <th>Status</th></tr></thead><tbody id="registry"></tbody></table>
+    <p id="registrySummary" style="font-weight:700;color:#f1f5f9"></p>
+    <div class="row">
+      <button class="blue" onclick="exportCsv()">⬇ Export registry to CSV</button>
+      <button class="orange" onclick="location.href='index.html'">🚙 Send a car out (Dashboard)</button>
+    </div>
+  </section>
+</main>
+<script src="parkmind.js"></script>
+<script>initPage("vehicles");</script>
+</body>
+</html>

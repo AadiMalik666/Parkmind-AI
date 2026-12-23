@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParkMind AI — Admin — All Slots</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🅿 ParkMind AI</h1>
+<span class="sub">Admin — All Slots · greedy utility + BFS/A* (report) · localhost</span>
+<span class="live">● LIVE</span></header>
+<nav>
+  <a href="index.html" class="">🏠 Dashboard</a>
+  <a href="vehicles.html" class="">🚘 Vehicles</a>
+  <a href="paths.html" class="">🧭 Paths (BFS/A*)</a>
+  <a href="admin.html" class="active">🔐 Admin</a>
+  <a href="cameras.html" class="">📷 Cameras & Scanner</a>
+</nav>
+<section class="kpis">
+  <div class="kpi"><b id="kFree" style="color:#22c55e">–</b><small>FREE SLOTS</small></div>
+  <div class="kpi"><b id="kOcc" style="color:#ef4444">–</b><small>CARS PARKED</small></div>
+  <div class="kpi"><b id="kAsg" style="color:#38bdf8">–</b><small>DRIVING IN</small></div>
+  <div class="kpi"><b id="kTotal">–</b><small>TOTAL SLOTS</small></div>
+  <div class="kpi"><b id="kUtil">–</b><small>UTILIZATION</small></div>
+  <div class="kpi"><b id="kOk">–</b><small>ALLOCATIONS OK</small></div>
+</section>
+<main class="single">
+  <div class="cards">
+    <section class="card">
+      <h3>🔐 ADMIN ACCESS</h3>
+      <p><b style="color:#22c55e">● FULL ACCESS</b> (demo PIN 1234, unlocked).
+         Admin controls every slot from this page; changes appear on the
+         Dashboard, Vehicles, Paths and Cameras pages.</p>
+      <label>Selected slot</label><select id="adminSlot"></select>
+      <p id="adminInfo"></p>
+      <div class="row"><button onclick="adminStatus('reserved')">Reserve</button>
+      <button onclick="adminStatus('disabled')">Disable</button>
+      <button onclick="adminStatus('available')">Make free</button></div>
+      <button class="red" onclick="adminRemove()">🗑 REMOVE selected slot (force-evicts car)</button>
+    </section>
+    <section class="card">
+      <h3>➕ ADD A SLOT</h3>
+      <p>Choose an ID and type. If every bay is taken, the lot grows a
+         new row (E01–E05, F01–F05, …).</p>
+      <label>New slot ID</label><input id="newSlot" value="E01">
+      <label>Slot type</label>
+      <select id="newType"><option>car</option><option>motorcycle</option>
+      <option>suv</option><option>emergency</option><option>accessible</option></select>
+      <button class="green" onclick="adminAdd()">➕ ADD SLOT</button>
+    </section>
+    <section class="card">
+      <h3>⚙ WHOLE-LOT ADMIN</h3>
+      <p>Clear every parked car, or reset the whole lot. Resetting keeps
+         the activity and scanner history.</p>
+      <button onclick="clearAll()">🧹 Clear all parked cars</button>
+      <button onclick="resetLot(true)">↺ Reset sample lot (12 parked, 8 free)</button>
+      <button onclick="resetLot(false)">↺ Reset empty lot (all 20 free)</button>
+      <button class="blue" onclick="exportCsv()">⬇ Export registry CSV</button>
+    </section>
+  </div>
+  <section class="panel wide">
+    <h3>ALL SLOTS (ADMIN VIEW)</h3>
+    <table><thead><tr><th>Slot</th><th>Vehicle No.</th><th>Slot Type</th>
+      <th>Status</th></tr></thead><tbody id="registry"></tbody></table>
+    <p id="registrySummary" style="font-weight:700;color:#f1f5f9"></p>
+  </section>
+  <section class="panel wide"><h3>LIVE ACTIVITY</h3><div id="log"></div></section>
+</main>
+<script src="parkmind.js"></script>
+<script>initPage("admin");</script>
+</body>
+</html>

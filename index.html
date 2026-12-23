@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParkMind AI — Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🅿 ParkMind AI</h1>
+<span class="sub">Dashboard · greedy utility + BFS/A* (report) · localhost</span>
+<span class="live">● LIVE</span></header>
+<nav>
+  <a href="index.html" class="active">🏠 Dashboard</a>
+  <a href="vehicles.html" class="">🚘 Vehicles</a>
+  <a href="paths.html" class="">🧭 Paths (BFS/A*)</a>
+  <a href="admin.html" class="">🔐 Admin</a>
+  <a href="cameras.html" class="">📷 Cameras & Scanner</a>
+</nav>
+<section class="kpis">
+  <div class="kpi"><b id="kFree" style="color:#22c55e">–</b><small>FREE SLOTS</small></div>
+  <div class="kpi"><b id="kOcc" style="color:#ef4444">–</b><small>CARS PARKED</small></div>
+  <div class="kpi"><b id="kAsg" style="color:#38bdf8">–</b><small>DRIVING IN</small></div>
+  <div class="kpi"><b id="kTotal">–</b><small>TOTAL SLOTS</small></div>
+  <div class="kpi"><b id="kUtil">–</b><small>UTILIZATION</small></div>
+  <div class="kpi"><b id="kOk">–</b><small>ALLOCATIONS OK</small></div>
+</section>
+<main>
+  <div class="lotwrap">
+    <canvas id="lot" class="lot" width="880" height="560"></canvas>
+    <div class="legend">■ <span style="color:#22c55e">Free</span>
+      ■ <span style="color:#ef4444">Occupied</span>
+      ■ <span style="color:#38bdf8">BFS path</span>
+      ■ <span style="color:#22c55e">A* path</span>
+      · Click a slot to select it, then “Car Leaves”.
+      Everything else has its own page above.</div>
+    <h3 style="color:#38bdf8">LIVE ACTIVITY</h3><div id="log"></div>
+  </div>
+  <aside class="panel">
+    <h3>🚗 VEHICLE ARRIVAL</h3>
+    <label>Vehicle ID / plate</label><input id="vid" value="V101">
+    <div class="row"><div><label>Type</label>
+      <select id="vtype"><option>car</option><option>motorcycle</option>
+      <option>suv</option><option>emergency</option></select></div>
+    <div><label>Routing</label>
+      <select id="algo"><option value="astar">A*</option>
+      <option value="bfs">BFS</option></select></div></div>
+    <label><input type="checkbox" id="acc" style="width:auto"> Accessible-authorized</label>
+    <button class="green" onclick="arriveFromForm()">🚗 CAR ARRIVES — allocate &amp; drive in</button>
+    <div class="row"><button onclick="randomArrive()">🎲 Random arrives</button>
+    <button class="orange" onclick="departSelected()">🚙 Car Leaves</button></div>
+    <button class="blue" id="autoBtn" onclick="toggleAuto()">▶ START AUTO TRAFFIC</button>
+    <h3>📷 ANPR SCANNER</h3>
+    <div id="scan">— — —</div>
+    <div id="scanDetail" style="color:#94a3b8;font-size:12px;padding:6px 0">Scanner ready at the gate.</div>
+    <h3>📄 SEPARATE PAGES</h3>
+    <p>🚘 <b>Vehicles</b> — registry of vehicle number on every slot<br>
+       🧭 <b>Paths</b> — BFS vs A* multiple paths + top 3 slots<br>
+       🔐 <b>Admin</b> — add/remove/reserve/disable all slots<br>
+       📷 <b>Cameras</b> — ANPR scanner, CCTV feeds, slot sensors</p>
+  </aside>
+</main>
+<script src="parkmind.js"></script>
+<script>initPage("dashboard");</script>
+</body>
+</html>

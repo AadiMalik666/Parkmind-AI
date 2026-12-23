@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParkMind AI — Cameras & Scanner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🅿 ParkMind AI</h1>
+<span class="sub">Cameras & Scanner · greedy utility + BFS/A* (report) · localhost</span>
+<span class="live">● LIVE</span></header>
+<nav>
+  <a href="index.html" class="">🏠 Dashboard</a>
+  <a href="vehicles.html" class="">🚘 Vehicles</a>
+  <a href="paths.html" class="">🧭 Paths (BFS/A*)</a>
+  <a href="admin.html" class="">🔐 Admin</a>
+  <a href="cameras.html" class="active">📷 Cameras & Scanner</a>
+</nav>
+
+<main class="single">
+  <section class="panel wide">
+    <h3>📷 ANPR PLATE SCANNER — GATE</h3>
+    <div id="scan">— — —</div>
+    <p id="scanDetail">Scanner ready at the gate.</p>
+  </section>
+  <div class="cams">
+    <div class="cam"><h4>CAM 1 · Gate (ANPR)</h4><canvas id="camGate" width="420" height="150"></canvas></div>
+    <div class="cam"><h4>CAM 2 · Overview (all slots)</h4><canvas id="camOverview" width="420" height="150"></canvas></div>
+    <div class="cam"><h4>CAM 3 · Rows A–B</h4><canvas id="camNorth" width="420" height="150"></canvas></div>
+    <div class="cam"><h4>CAM 4 · Rows C–D (+ admin rows)</h4><canvas id="camSouth" width="420" height="150"></canvas></div>
+  </div>
+  <section class="panel wide">
+    <h3>📡 SLOT SENSORS</h3>
+    <p>Green = free · red = occupied · blue = driving in · amber = reserved/disabled.</p>
+    <div class="sensors" id="sensors"></div>
+  </section>
+  <section class="panel wide">
+    <h3>🧾 SCANNER / SECURITY LOG</h3>
+    <div id="scanLog"></div>
+  </section>
+</main>
+<script src="parkmind.js"></script>
+<script>initPage("cameras");</script>
+</body>
+</html>
