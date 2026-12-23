@@ -313,3 +313,6 @@ This is a simulation prototype, matching the report's first stage:
 Suggested next steps, in order: persist state with SQLite; add a
 reservation workflow with expiry; add user accounts and role checks;
 build the web dashboard; then pilot real sensors on one or two spaces.
+
+## Team
+Created by Abdul Ahad Razaq
